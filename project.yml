@@ -1,0 +1,49 @@
+name: TermKeyboard
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  TermKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - path: TermKeyboardApp
+        excludes: ["*.entitlements", "Info.plist"]
+      - path: Shared
+    info:
+      path: TermKeyboardApp/Info.plist
+      properties:
+        CFBundleDisplayName: TermKeyboard
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.termkeyboard
+    dependencies:
+      - target: KeyboardExtension
+        embed: true
+  KeyboardExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KeyboardExtension
+        excludes: ["*.entitlements", "Info.plist"]
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.termkeyboard.keyboard
+        INFOPLIST_FILE: KeyboardExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        APPLICATION_EXTENSION_API_ONLY: "YES"
